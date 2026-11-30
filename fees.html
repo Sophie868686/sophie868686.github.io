@@ -26,33 +26,35 @@
     overflow-x: hidden; /* 防止橫向滾動條 */
   }
   .calc-card-wrapper {
-      width: 100%;
-      right: auto;  
-      max-width: 800px; /* 設置最大寬度，使其不會太寬 */
-      margin: 0 ;
-      margin-top: 15px;
-      margin-bottom: 15px; /* 標題下方的額外邊距 */
-    }
+    width: 100%;
+    max-width: 800px;
+    margin: 15px 0 28px 0;          /* 與下方輸入表單拉開距離 */
+    padding-bottom: 20px;          /* 文字與底部分割線的距離 */
+    border-bottom: 1.5px solid #d0d7de; /* 底部分割線 */
+    box-sizing: border-box;
+  }
 
-    .calc-notes {
-      list-style-type: none; /* 移除點 */
-      padding: 0;
-      margin-bottom: 25px; /* 添加邊距，使其呼吸 */
-      color: #666; /* 灰色文本 */
-      font-size: 15px;
-    }
+  .calc-notes {
+    list-style-type: none;
+    padding: 0;
+    margin: 0;
+  }
 
-    .calc-notes li {
-      margin-bottom: 10px; /* 添加項目之間的邊距 */
-      line-height: 1.5;
-    }
+  .calc-notes li {
+    font-weight: bold;
+    font-size: 1.1em;
+    color: #333;
+    line-height: 1.6;
+    margin-bottom: 10px;
+  }
 
-    .calc-notes li{
-      font-weight: bold;
-      font-size: 1.1em;
-      color: #333; 
-      margin-bottom: 15px; /* 標題下方的額外邊距 */
-    }
+  /* 讓「兩者取高者」更明顯 */
+  .calc-notes li.calc-highlight {
+    font-size: 1.45em;             /* 明顯放大字體 */
+    color: #da2a56;                /* 搭配卡片主色調強化視覺焦點 */
+    margin-top: 6px;
+    margin-bottom: 0;
+  }
 
   /* 強制修正 container 為單欄滿版 */
   .container {
@@ -372,12 +374,13 @@
       <img src="./P/fees.jpg" alt="試算說明圖" class="calc-banner-image">
       
       <div class="calc-card-wrapper">
-          <ul class="calc-notes">
-            <li>計算標準(一)：總租金+押金</li>
-            <li>計算標準(二)：房屋課稅現值+押金</li>
-            <li>兩者取高者</li>
-          </ul>
-        </div>
+        <ul class="calc-notes">
+          <li>計算標準(一)：總租金+押金</li>
+          <li>計算標準(二)：房屋課稅現值+押金</li>
+          <li class="calc-highlight">上述二者取高者</li>
+        </ul>
+      </div>
+    <div class="calc-form">
       <div class="calc-form">
         <!-- 月租金 -->
         <div class="form-group">
